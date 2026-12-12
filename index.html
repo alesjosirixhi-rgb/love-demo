@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A më ke xhan? ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+
+  background:
+    linear-gradient(rgba(255,105,145,.48),
+                    rgba(255,105,145,.48)),
+    url('https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=1200')
+    center/cover no-repeat;
+}
+
+.card {
+  width: 90%;
+  max-width: 420px;
+  padding: 30px 15px;
+  text-align: center;
+  background: rgba(255,255,255,.25);
+  backdrop-filter: blur(8px);
+  border-radius: 25px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: white;
+  font-size: 38px;
+  text-shadow: 2px 3px 8px #b52c61;
+}
+
+p {
+  color: white;
+  font-size: 19px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-top: 45px;
+  min-height: 65px;
+}
+
+button {
+  border: none;
+  padding: 16px 30px;
+  border-radius: 18px;
+  font-size: 21px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #0003;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#yes {
+  background: #ff1744;
+  color: white;
+  position: relative;
+  z-index: 5;
+  transition: transform .3s ease;
+}
+
+#no {
+  background: white;
+  color: #ff1744;
+  position: relative;
+  z-index: 10;
+  transition: left .15s, top .15s;
+}
+
+#message {
+  display: none;
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 30px;
+  text-shadow: 2px 2px 5px #b52c61;
+}
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  animation: float 5s linear forwards;
+  z-index: 20;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+  <h1>A MË KE XHAN? 🥺❤️</h1>
+
+  <p>Hmmm... mendoje mirë përgjigjen! 😽</p>
+
+  <div class="buttons">
+    <button id="yes" onclick="accept()">
+      PO ❤️
+    </button>
+
+    <button id="no" onclick="grow()">
+      JO 💔
+    </button>
+  </div>
+
+  <div id="message">
+    E D I J A A A! 🥹❤️
+    <br><br>
+    Edhe unë të kam shumë xhan! 💋
+    <br>
+    MWAHHH 😽❤️
+  </div>
+
+</div>
+
+<script>
+
+let count = 0;
+
+function grow() {
+
+  count++;
+
+  const yes = document.getElementById("yes");
+  const no = document.getElementById("no");
+
+  // PO zmadhohet çdo herë
+  let size = 1 + count * 0.28;
+
+  yes.style.transform = `scale(${size})`;
+
+  // JO shfaqet në vende të ndryshme
+  no.style.position = "fixed";
+
+  const maxX = window.innerWidth - no.offsetWidth - 15;
+  const maxY = window.innerHeight - no.offsetHeight - 15;
+
+  const randomX = 10 + Math.random() * Math.max(0, maxX - 10);
+  const randomY = 10 + Math.random() * Math.max(0, maxY - 10);
+
+  no.style.left = randomX + "px";
+  no.style.top = randomY + "px";
+
+  // Pas 10 klikimeve PO mbush ekranin
+  if (count >= 10) {
+
+    yes.style.position = "fixed";
+    yes.style.left = "0";
+    yes.style.top = "0";
+    yes.style.width = "100vw";
+    yes.style.height = "100vh";
+    yes.style.transform = "none";
+    yes.style.borderRadius = "0";
+    yes.style.fontSize = "45px";
+
+  }
+
+}
+
+function accept() {
+
+  document.getElementById("message").style.display = "block";
+
+  document.getElementById("yes").innerText = "POOOOO ❤️";
+
+  document.getElementById("no").style.display = "none";
+
+  document.querySelector("h1").innerText = "AWWW 🥹💗";
+
+  document.querySelector("p").style.display = "none";
+
+  hearts();
+
+}
+
+function hearts() {
+
+  for (let i = 0; i < 60; i++) {
+
+    setTimeout(() => {
+
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+
+      heart.innerHTML = ["❤️","💕","💗","💖","😽"][Math.floor(Math.random()*5)];
+
+      heart.style.left = Math.random() * 100 + "vw";
+
+      heart.style.fontSize = (20 + Math.random() * 30) + "px";
+
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+
+    }, i * 100);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
